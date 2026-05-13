@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- =============================================
+     Frontend: helpdesk.html
+     Backend:  helpdesk_backend.py (port 5003)
+     API:      POST /api/helpdesk
+     =============================================
+     RUN COMMAND:
+       pip install flask
+       python helpdesk_backend.py
+     Then open: http://localhost:5003
+     ============================================= -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Desk System</title>
+</head>
+
+<body>
+    <h3>3. 🎧 Help Desk System</h3>
+    <input id="hd1" placeholder="User Name">
+    <select id="hd2">
+        <option>internet</option>
+        <option>software</option>
+        <option>password</option>
+        <option>printer</option>
+    </select>
+    <button onclick="resolveIssue()">Resolve</button>
+    <div class="out" id="o3"></div>
+
+    <details>
+        <summary>Python Code</summary>
+        <pre>
+name = input("User Name: ")
+problem = input("Problem (internet/software/password/printer): ")
+if problem=="internet": print("Solution: Restart Router")
+elif problem=="software": print("Solution: Reinstall Software")
+elif problem=="password": print("Solution: Create New Password")
+elif problem=="printer": print("Solution: Check Cable")</pre>
+    </details>
+    <hr>
+
+    <!-- Connected to helpdesk_backend.py via fetch('/api/helpdesk') -->
+    <script>
+        function resolveIssue() {
+            fetch('/api/helpdesk', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: hd1.value,
+                    problem: hd2.value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                o3.textContent = 
+                    `User: ${data.user_name}\n` +
+                    `Problem: ${data.problem}\n` +
+                    `Solution: ${data.solution}\n` +
+                    `Status: ${data.status}`;
+            })
+            .catch(err => o3.textContent = 'Error: ' + err);
+        }
+    </script>
+</body>
+
+</html>
+<!-- RUN: python helpdesk_backend.py → http://localhost:5003 -->

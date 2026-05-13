@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h3>6. ✈️ Airline Scheduling</h3>
+    <input id="a1" placeholder="Passenger"> <input id="a2" placeholder="Flight No">
+    <select id="a3">
+        <option value="good">Good Weather</option>
+        <option value="bad">Bad Weather</option>
+    </select>
+    <select id="a4">
+        <option value="yes">Cargo: Yes</option>
+        <option value="no">Cargo: No</option>
+    </select>
+    <button onclick="
+let w=a3.value,c=a4.value;
+let st=w=='good'?'On Time':'Delayed';
+let cg=w=='good'?(c=='yes'?'Loaded':'No Cargo'):'On Hold';
+o6.textContent=`Passenger: ${a1.value} | Flight: ${a2.value}\nStatus: ${st}\nCargo: ${cg}${w=='bad'?'\nReason: Bad Weather':''}`
+">Check Flight</button>
+    <div class="out" id="o6"></div>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- =============================================
+     Frontend: info.html
+     Backend:  info_backend.py (port 5002)
+     API:      POST /api/info
+     =============================================
+     RUN COMMAND:
+       pip install flask
+       python info_backend.py
+     Then open: http://localhost:5002
+     ============================================= -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information Management System</title>
+</head>
+
+<body>
+    <h3>2. 📋 Information Management System</h3>
+    <select id="it">
+        <option value="student">Student</option>
+        <option value="employee">Employee</option>
+    </select>
+    <input id="i1" placeholder="Name"> <input id="i2" placeholder="Roll/EmpID"> <input id="i3"
+        placeholder="Branch/Dept">
+    <button onclick="storeInfo()">Store</button>
+    <div class="out" id="o2"></div>
+
+    <details>
+        <summary>Python Code</summary>
+        <pre>
+data = input("Enter data type (student/employee): ")
+if data == "student":
+    name = input("Enter Student Name: ")
+    roll = input("Enter Roll Number: ")
+    branch = input("Enter Branch: ")
+    print("Name :", name)
+    print("Roll No :", roll)
+    print("Branch :", branch)
+    print("Data Stored Successfully")
+elif data == "employee":
+    name = input("Enter Employee Name: ")
+    empid = input("Enter Employee ID: ")
+    department = input("Enter Department: ")
+    print("Name :", name)
+    print("Employee ID :", empid)
+    print("Department :", department)
+    print("Data Stored Successfully")</pre>
+    </details>
+    <hr>
+
+    <!-- Connected to info_backend.py via fetch('/api/info') -->
+    <script>
+        function storeInfo() {
+            fetch('/api/info', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    type: it.value,
+                    name: i1.value,
+                    id: i2.value,
+                    branch_dept: i3.value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    o2.textContent = 'Error: ' + data.error;
+                    return;
+                }
+                let label = data.category === 'Student' ? 'Roll No' : 'Emp ID';
+                let field = data.category === 'Student' ? 'Branch' : 'Dept';
+                let idVal = data.roll_no || data.emp_id;
+                let brVal = data.branch || data.department;
+                o2.textContent = 
+                    `--- ${data.category} Info ---\n` +
+                    `Name: ${data.name}\n` +
+                    `${label}: ${idVal}\n` +
+                    `${field}: ${brVal}\n` +
+                    `${data.status}`;
+            })
+            .catch(err => o2.textContent = 'Error: ' + err);
+        }
+    </script>
+</body>
+
+</html>
+<!-- RUN: python info_backend.py → http://localhost:5002 -->

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- =============================================
+     Frontend: emp.html
+     Backend:  emp_backend.py (port 5004)
+     API:      POST /api/employee
+     =============================================
+     RUN COMMAND:
+       pip install flask
+       python emp_backend.py
+     Then open: http://localhost:5004
+     ============================================= -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Evaluation</title>
+</head>
+<body>
+    <h3>4. 👔 Employee Evaluation</h3>
+    <input id="e1" placeholder="Name"> <input id="e2" placeholder="EmpID">
+    <input id="e3" type="number" placeholder="Attendance%"> <input id="e4" type="number" placeholder="Rating(1-10)">
+    <input id="e5" type="number" placeholder="Projects">
+    <button onclick="evaluate()">Evaluate</button>
+    <div class="out" id="o4"></div>
+
+    <details>
+        <summary>Python Code</summary>
+        <pre>
+name = input("Enter Employee Name: ")
+empid = input("Enter EmpID: ")
+att = float(input("Enter Attendance %: "))
+rating = float(input("Enter Rating (1-10): "))
+projects = int(input("Enter No. of Projects: "))
+
+if att>=80 and rating>=8 and projects>=5:
+    performance = "Excellent"
+    bonus = "Eligible"
+elif att>=60 and rating>=5:
+    performance = "Good"
+    bonus = "Not Eligible"
+else:
+    performance = "Needs Improvement"
+    bonus = "Training Required"
+
+print(f"Employee: {name}\nPerformance: {performance}\nBonus: {bonus}")</pre>
+    </details>
+    <hr>
+
+    <!-- Connected to emp_backend.py via fetch('/api/employee') -->
+    <script>
+        function evaluate() {
+            fetch('/api/employee', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: e1.value,
+                    empid: e2.value,
+                    attendance: e3.value,
+                    rating: e4.value,
+                    projects: e5.value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                o4.textContent = 
+                    `Name: ${data.employee_name}\n` +
+                    `EmpID: ${data.employee_id}\n` +
+                    `Attendance: ${data.attendance}%\n` +
+                    `Rating: ${data.rating}\n` +
+                    `Projects: ${data.projects}\n` +
+                    `Performance: ${data.performance}\n` +
+                    `Bonus: ${data.bonus}\n` +
+                    `${data.status}`;
+            })
+            .catch(err => o4.textContent = 'Error: ' + err);
+        }
+    </script>
+</body>
+</html>
+<!-- RUN: python emp_backend.py → http://localhost:5004 -->

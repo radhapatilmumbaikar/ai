@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- =============================================
+     Frontend: stock.html
+     Backend:  stock_backend.py (port 5005)
+     API:      POST /api/stock
+     =============================================
+     RUN COMMAND:
+       pip install flask
+       python stock_backend.py
+     Then open: http://localhost:5005
+     ============================================= -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market System</title>
+</head>
+
+<body>
+    <h3>5. 📈 Stock Market System</h3>
+    <input id="s1" placeholder="Investor Name"> <input id="s2" type="number" placeholder="Amount(₹)">
+    <select id="s3">
+        <option value="up">Up</option>
+        <option value="down">Down</option>
+        <option value="stable">Stable</option>
+    </select>
+    <button onclick="analyze()">Analyze</button>
+    <div class="out" id="o5"></div>
+
+    <details>
+        <summary>Python Code</summary>
+        <pre>
+market = input("Trend (up/down/stable): ")
+budget = int(input("Amount: "))
+if market=="up":
+    print("Bull Market - Buy Stocks")
+    if budget>=50000: print("Recommended: IT & Banking")
+    else: print("Recommended: Small Cap")
+elif market=="down": print("Bear Market - Sell Stocks")
+else: print("Stable - Hold Stocks")</pre>
+    </details>
+    <hr>
+
+    <!-- Connected to stock_backend.py via fetch('/api/stock') -->
+    <script>
+        function analyze() {
+            fetch('/api/stock', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    investor: s1.value,
+                    market: s3.value,
+                    budget: s2.value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                o5.textContent = 
+                    `Investor: ${data.investor_name}\n` +
+                    `Amount: ₹${data.investment_amount}\n` +
+                    `Market: ${data.market_status}\n` +
+                    `Suggestion: ${data.suggestion}\n` +
+                    `Recommended: ${data.recommended_stocks}\n` +
+                    `${data.analysis}`;
+            })
+            .catch(err => o5.textContent = 'Error: ' + err);
+        }
+    </script>
+</body>
+
+</html>
+<!-- RUN: python stock_backend.py → http://localhost:5005 -->
